@@ -9,6 +9,10 @@
   "us": [
    529,
    318
+  ],
+  "tier": 1,
+  "also": [
+   "spine"
   ]
  },
  {
@@ -21,6 +25,10 @@
   "us": [
    541,
    329
+  ],
+  "tier": 1,
+  "also": [
+   "spine"
   ]
  },
  {
@@ -33,7 +41,9 @@
   "us": [
    450,
    296
-  ]
+  ],
+  "tier": 1,
+  "note": "Associated particularly with trisomy 18."
  },
  {
   "id": "molar-tooth",
@@ -45,7 +55,8 @@
   "us": [
    524,
    336
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "cloverleaf",
@@ -57,7 +68,8 @@
   "us": [
    448,
    324
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "frog-eye",
@@ -69,7 +81,8 @@
   "us": [
    510,
    354
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "beret",
@@ -81,7 +94,8 @@
   "us": [
    477,
    304
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "butterfly",
@@ -93,91 +107,103 @@
   "us": [
    464,
    324
-  ]
+  ],
+  "tier": 1,
+  "note": "Normal first-trimester choroid plexus; its absence can be a clue to holoprosencephaly."
  },
  {
   "id": "cyclopia",
   "name": "Cyclopia (single-eye appearance)",
   "short": "Cyclopia",
   "means": "Alobar holoprosencephaly",
-  "cat": "head",
+  "cat": "face",
   "group": "hpe",
   "us": [
    455,
    336
-  ]
+  ],
+  "tier": 1,
+  "note": "Part of the holoprosencephaly facial spectrum (proboscis, hypotelorism, arrhinia)."
  },
  {
   "id": "proboscis",
   "name": "Proboscis",
   "short": "Proboscis",
   "means": "Holoprosencephaly (most often alobar)",
-  "cat": "head",
+  "cat": "face",
   "group": "hpe",
   "us": [
    452,
    333
-  ]
+  ],
+  "tier": 1,
+  "note": "Part of the holoprosencephaly facial spectrum (cyclopia, hypotelorism, arrhinia)."
  },
  {
   "id": "u-spine",
   "name": "U-shaped spinal curvature",
   "short": "U-spine",
   "means": "Descriptive sign that can accompany spinal anomalies",
-  "cat": "msk",
+  "cat": "spine",
   "group": null,
   "us": [
    584,
    313
-  ]
+  ],
+  "tier": 2,
+  "note": "Descriptive appearance that can accompany spinal dysraphism."
  },
  {
   "id": "telephone-femur",
   "name": "Telephone-receiver femur",
   "short": "Telephone femur",
   "means": "Thanatophoric dysplasia type I",
-  "cat": "msk",
+  "cat": "limbs",
   "group": null,
   "us": [
    494,
    273
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "rocker-bottom",
   "name": "Rocker-bottom feet",
   "short": "Rocker-bottom",
   "means": "Congenital vertical talus",
-  "cat": "msk",
+  "cat": "limbs",
   "group": null,
   "us": [
    321,
    243
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "club-foot",
   "name": "Club foot (talipes)",
   "short": "Club foot",
   "means": "Talipes equinovarus",
-  "cat": "msk",
+  "cat": "limbs",
   "group": null,
   "us": [
    574,
    255
-  ]
+  ],
+  "tier": 2
  },
  {
   "id": "mermaid",
   "name": "Mermaid sign (sirenomelia)",
   "short": "Mermaid",
   "means": "Sirenomelia",
-  "cat": "msk",
+  "cat": "limbs",
   "group": null,
   "us": [
    529,
    254
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "double-bubble",
@@ -189,31 +215,36 @@
   "us": [
    434,
    332
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "keyhole",
   "name": "Keyhole sign",
   "short": "Keyhole",
   "means": "Lower urinary tract obstruction (most often PUV)",
-  "cat": "abd",
+  "cat": "uro",
   "group": "luto",
   "us": [
    452,
    339
-  ]
+  ],
+  "tier": 1,
+  "note": "Keyhole ≠ automatically PUV: limited specificity. Think LUTO, with PUV among the differentials."
  },
  {
   "id": "ballooned-urethra",
   "name": "Ballooned posterior urethra",
   "short": "Ballooned urethra",
   "means": "Lower urinary tract obstruction (most often PUV)",
-  "cat": "abd",
+  "cat": "uro",
   "group": "luto",
   "us": [
    339,
    233
-  ]
+  ],
+  "tier": 2,
+  "note": "Can be seen with obstruction; should not be used alone for diagnosis."
  },
  {
   "id": "gooseneck",
@@ -225,7 +256,9 @@
   "us": [
    463,
    318
-  ]
+  ],
+  "tier": 1,
+  "note": "Primarily radiographic / angiographic terminology for AVSD."
  },
  {
   "id": "snowman",
@@ -237,7 +270,9 @@
   "us": [
    572,
    284
-  ]
+  ],
+  "tier": 1,
+  "note": "Rare, but a documented fetal 4D imaging appearance of supracardiac TAPVC."
  },
  {
   "id": "boot-heart",
@@ -249,7 +284,9 @@
   "us": [
    567,
    299
-  ]
+  ],
+  "tier": 1,
+  "note": "Classic radiographic description of TOF; not primarily a fetal-ultrasound sign."
  },
  {
   "id": "question-mark",
@@ -261,7 +298,8 @@
   "us": [
    536,
    354
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "egg-string",
@@ -273,54 +311,62 @@
   "us": [
    294,
    228
-  ]
+  ],
+  "tier": 1,
+  "note": "Primarily a classic postnatal radiographic sign of TGA."
  },
  {
   "id": "snowstorm",
   "name": "Snow storm sign",
   "short": "Snow storm",
   "means": "Molar pregnancy (hydatidiform mole)",
-  "cat": "preg",
+  "cat": "placenta",
   "group": null,
   "us": [
    564,
    266
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "donut",
   "name": "Donut / bagel sign",
   "short": "Donut",
   "means": "Ectopic pregnancy",
-  "cat": "preg",
+  "cat": "placenta",
   "group": null,
   "us": [
    587,
    272
-  ]
+  ],
+  "tier": 1
  },
  {
   "id": "swimming-pool",
   "name": "Swimming-pool appearance",
   "short": "Swimming pool",
   "means": "Placental lake",
-  "cat": "preg",
+  "cat": "placenta",
   "group": null,
   "us": [
    579,
    333
-  ]
+  ],
+  "tier": 2,
+  "note": "More a visual analogy for a placental lake than a classic diagnostic sign."
  },
  {
   "id": "hourglass",
   "name": "Hourglass sign",
   "short": "Hourglass",
   "means": "Descriptive constriction (context dependent)",
-  "cat": "preg",
+  "cat": "placenta",
   "group": null,
   "us": [
    536,
    306
-  ]
+  ],
+  "tier": 3,
+  "note": "Needs a precise definition and context before using it as a classic sign."
  }
 ]

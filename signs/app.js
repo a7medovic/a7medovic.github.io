@@ -5,16 +5,29 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const app = $('#app');
 const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* الأقسام زي «Master Collection — Fetal Medicine Funny Shapes»: [المعرف، الاسم، الإيموجي] */
 const CATS = [
-  ['head', 'الرأس والمخ والوجه'],
-  ['msk', 'العمود الفقري والأطراف'],
-  ['abd', 'البطن والمسالك البولية'],
-  ['heart', 'القلب والأوعية'],
-  ['preg', 'الحمل والمشيمة وعنق الرحم'],
+  ['head', 'الرأس والمخ والجمجمة', '🧠'],
+  ['face', 'الوجه', '👶'],
+  ['heart', 'القلب والأوعية الكبيرة', '❤️'],
+  ['abd', 'البطن والجهاز الهضمي', '🫃'],
+  ['uro', 'المسالك البولية', '🚽'],
+  ['spine', 'العمود الفقري وعيوب الأنبوب العصبي', '🦴'],
+  ['limbs', 'الهيكل العظمي والأطراف', '🦵'],
+  ['placenta', 'المشيمة والحبل السري وبداية الحمل', '🧬'],
 ];
+/* قوة التسمية: 1 علامة كلاسيكية موثقة، 2 مظهر وصفي يتعرف عليه، 3 محتاجة تعريف وتأكيد قبل استخدامها */
+const TIERS = {
+  1: { name: 'كلاسيكية', long: 'علامة كلاسيكية موثقة', desc: 'علامات معروفة ومسمّاة في المراجع، زي <bdi>Lemon</bdi>، <bdi>Banana</bdi>، <bdi>Double-bubble</bdi>، <bdi>Mermaid</bdi>.' },
+  2: { name: 'وصفية', long: 'مظهر وصفي', desc: 'مظاهر بتتعرف بالشكل بس مش تشخيص لوحدها، زي <bdi>Club foot</bdi>، <bdi>Placental lake</bdi>.' },
+  3: { name: 'للتأكيد', long: 'محتاجة تأكيد', desc: 'تسمية محتاجة تعريف وسياق واضح قبل ما تتستخدم كعلامة، زي <bdi>Hourglass</bdi>.' },
+};
+const tierTag = c => (c.tier ? `<span class="tier t${c.tier}">${TIERS[c.tier].name}</span>` : '');
+const inCat = (c, k) => k === 'all' || c.cat === k || (c.also || []).includes(k);
 const catName = id => (CATS.find(c => c[0] === id) || [])[1] || '';
 /* أسماء قصيرة للأزرار (الصف بيتسحب أفقي) */
-const SHORT = { head: 'الرأس والوجه', msk: 'العمود والأطراف', abd: 'البطن والكلى', heart: 'القلب', preg: 'الحمل والمشيمة' };
+const SHORT = { head: 'الرأس والمخ', face: 'الوجه', heart: 'القلب', abd: 'البطن', uro: 'المسالك البولية', spine: 'العمود الفقري', limbs: 'العظام والأطراف', placenta: 'المشيمة والحمل' };
+const catPill = c => `${c[2]} ${SHORT[c[0]] || c[1]}`;
 const I = {
   prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
   next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
@@ -43,12 +56,24 @@ function updateStat() {
   $('#statRing').style.strokeDashoffset = String(CIRC * (1 - (CARDS.length ? known / CARDS.length : 0)));
 }
 const scrollTop = () => app.scrollTo(0, 0);
+/* يوسّط العنصر جوه شريطه الأفقي بس. scrollIntoView كان بيحرّك الصفحة كلها ناحية اليمين ويسيب جزء فاضي
+   (مثلًا لما تروح من أول كارت لآخر كارت مرة واحدة) */
+/* ينزل للعنصر جوه المحتوى بس (رأسي، من غير ما يحرّك الصفحة يمين أو شمال) */
+function scrollToEl(el, smooth) {
+  if (!el) return;
+  app.scrollBy({ top: el.getBoundingClientRect().top - app.getBoundingClientRect().top - 8, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+function centerInStrip(el) {
+  const strip = el && el.parentElement; if (!strip) return;
+  const a = strip.getBoundingClientRect(), b = el.getBoundingClientRect();
+  strip.scrollBy({ left: (b.left + b.width / 2) - (a.left + a.width / 2), behavior: reduce ? 'auto' : 'smooth' });
+}
 
 /* ---------- state ---------- */
 let view = 'learn', idx = 0, flipped = false, weakOnly = false, catFilter = 'all', T = null;
 let setup = { cat: 'all', n: 10 };
 
-const list = () => CARDS.filter(c => (catFilter === 'all' || c.cat === catFilter) && (!weakOnly || status[c.id] !== 'known'));
+const list = () => CARDS.filter(c => inCat(c, catFilter) && (!weakOnly || status[c.id] !== 'known'));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const sameGroup = (a, b) => a.group && a.group === b.group;
 const preload = c => { if (!c) return; [img(c, 'front'), img(c, 'back')].forEach(u => { const i = new Image(); i.src = u; }); };
@@ -61,7 +86,7 @@ function renderLearn() {
   app.innerHTML = `<section class="learn">
     <div class="pills" id="catPills" role="group" aria-label="القسم">
       <button class="pill review" id="weakOnly" aria-pressed="${weakOnly}" title="العلامات اللي لسه ما حفظتهاش"><span class="dot again"></span>للمراجعة <span class="n">${review}</span></button>
-      ${[['all', 'الكل'], ...CATS.map(c => [c[0], SHORT[c[0]] || c[1]])].map(([k, n]) => `<button class="pill" data-cat="${k}" aria-pressed="${catFilter === k}">${n}</button>`).join('')}
+      ${[['all', 'الكل'], ...CATS.map(c => [c[0], catPill(c)])].map(([k, n]) => `<button class="pill" data-cat="${k}" aria-pressed="${catFilter === k}">${n}</button>`).join('')}
     </div>
     <div class="chips" id="chips" aria-label="العلامات"></div>
     <div class="stage"><div class="card" id="card" role="button" tabindex="0" aria-label="اقلب الكارت"><div class="inner"><div class="face" id="ff"></div><div class="face back" id="fb"></div></div></div></div>
@@ -74,7 +99,8 @@ function renderLearn() {
       </div>
       <button class="btn icon ghost" id="next" aria-label="التالي" title="التالي">${I.next}</button>
     </div>
-    <div class="meta-row"><span class="count" id="count"></span><p class="hint" id="hint">اضغط على الكارت تقلبه، واسحب للتالي</p></div>
+    <div class="meta-row"><span class="count" id="count"></span><span id="tierNow"></span><p class="hint" id="hint">اضغط على الكارت تقلبه، واسحب للتالي</p></div>
+    <p class="note" id="noteNow" hidden></p>
   </section>`;
   $('#flipBtn').addEventListener('click', toggleFlip);
   $('#card').addEventListener('click', () => { if (!window.__swipedGuard) toggleFlip(); });
@@ -96,7 +122,7 @@ function renderLearn() {
     $$('#catPills [data-cat]').forEach(x => x.setAttribute('aria-pressed', x === b));
     if (!list().length) setWeak(false);
     idx = 0; flipped = false; fill(); meta(); applyFlip();
-    b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    centerInStrip(b);
   }));
   $('#weakOnly').addEventListener('click', () => {
     setWeak(!weakOnly);
@@ -123,14 +149,18 @@ function applyFlip() {
   $('#gAgain').hidden = !flipped;
   $('#gKnown').hidden = !flipped;
   $('#hint').textContent = flipped ? 'قيّم نفسك، أو اضغط على الكارت ترجّعه' : 'اضغط على الكارت تقلبه، واسحب للتالي';
+  // تنبيه العلامة (زي «Keyhole ≠ PUV») بعد ما الكارت يتقلب
+  const c = list()[idx], n = $('#noteNow');
+  if (n) { n.hidden = !(flipped && c && c.note); n.textContent = c && c.note ? '⚠️ ' + c.note : ''; }
 }
 function meta() {
   const L = list();
   $('#count').textContent = (idx + 1) + ' / ' + L.length;
+  const cur = L[idx]; $('#tierNow').innerHTML = cur ? tierTag(cur) : '';
   $('#chips').innerHTML = L.map((c, i) => `<button class="chip ${status[c.id] || ''} ${i === idx ? 'on' : ''}" data-i="${i}"><img src="${icon(c)}" alt="" loading="lazy"><span class="dot"></span>${c.short}</button>`).join('');
   const rv = $('#weakOnly .n'); if (rv) rv.textContent = CARDS.filter(c => status[c.id] !== 'known').length;
   $$('.chip').forEach(b => b.addEventListener('click', () => moveTo(() => idx = +b.dataset.i)));
-  const on = $('.chip.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  centerInStrip($('.chip.on'));
 }
 function toggleFlip() { flipped = !flipped; applyFlip(); }
 function moveTo(setter) {
@@ -151,6 +181,7 @@ function openCard(id) {
 }
 
 /* ================= LIBRARY ================= */
+let libTier = 0;
 function renderLib() {
   view = 'lib';
   const known = CARDS.filter(c => status[c.id] === 'known').length;
@@ -159,30 +190,39 @@ function renderLib() {
   app.innerHTML = `<section class="lib">
     <div class="libtop">
       <label class="search">${I.search}<input id="q" type="search" placeholder="ابحث باسم العلامة أو اللي بتدل عليه" aria-label="بحث" autocomplete="off"></label>
+      <div class="pills" id="tierPills" role="group" aria-label="قوة التسمية">${[[0, 'كل العلامات'], [1, '🟢 ' + TIERS[1].name], [2, '🟡 ' + TIERS[2].name], [3, '🔴 ' + TIERS[3].name]].map(([k, n]) => `<button class="pill" data-tier="${k}" aria-pressed="${libTier === k}">${n} <span class="n">${k ? CARDS.filter(c => c.tier === k).length : CARDS.length}</span></button>`).join('')}</div>
     </div>
     <div class="summary">
-      <span class="big">${known}<small style="font-size:14px;color:var(--muted)">/${CARDS.length}</small></span>
+      <span class="big">${known}<small>/${CARDS.length}</small></span>
       <div class="meta"><b>العلامات اللي حفظتها</b>
         <div class="legend"><span><i class="dot known"></i>حفظتها ${known}</span><span><i class="dot again"></i>للمراجعة ${again}</span><span><i class="dot"></i>لسه ${CARDS.length - known - again}</span></div>
         <div class="progress"><i class="k" style="width:${pct(known)}%"></i><i class="a" style="width:${pct(again)}%"></i></div>
       </div>
     </div>
+    <details class="tiers"><summary>تصنيف العلامات حسب قوة التسمية</summary>
+      <ul>${[1, 2, 3].map(t => `<li><span class="tier t${t}">${TIERS[t].long}</span><span>${TIERS[t].desc}</span></li>`).join('')}</ul>
+    </details>
     <div id="libList"></div>
   </section>`;
-  const draw = q => {
-    const t = q.trim().toLowerCase();
-    const match = c => !t || [c.name, c.short, c.means].some(x => (x || '').toLowerCase().includes(t));
-    const html = CATS.map(([k, n]) => {
-      const all = CARDS.filter(c => c.cat === k), shown = all.filter(match);
+  const draw = () => {
+    const t = ($('#q').value || '').trim().toLowerCase();
+    const match = c => (!libTier || c.tier === libTier) && (!t || [c.name, c.short, c.means, c.note].some(x => (x || '').toLowerCase().includes(t)));
+    const html = CATS.map(([k, n, e]) => {
+      const all = CARDS.filter(c => inCat(c, k)), shown = all.filter(match);
       if (!shown.length) return '';
       const done = all.filter(c => status[c.id] === 'known').length;
-      return `<div class="sec"><h2>${n}</h2><span>${done}/${all.length}</span></div><div class="grid">${shown.map(c => `<button class="tile ${status[c.id] || ''}" data-id="${c.id}"><span class="dot"></span><img src="${icon(c)}" alt="" loading="lazy"><span>${c.short}</span></button>`).join('')}</div>`;
+      return `<div class="sec"><h2><span class="emo" aria-hidden="true">${e}</span>${n}</h2><span>${done}/${all.length}</span></div><div class="grid">${shown.map(c => `<button class="tile ${status[c.id] || ''}" data-id="${c.id}"><span class="dot"></span>${c.note ? '<span class="warn" title="فيها تنبيه">⚠️</span>' : ''}<img src="${icon(c)}" alt="" loading="lazy"><span class="nm">${c.short}</span>${tierTag(c)}</button>`).join('')}</div>`;
     }).join('');
     $('#libList').innerHTML = html || '<p class="empty">مفيش علامة بالاسم ده.</p>';
     $$('.tile').forEach(b => b.addEventListener('click', () => openCard(b.dataset.id)));
   };
-  draw('');
-  $('#q').addEventListener('input', e => draw(e.target.value));
+  draw();
+  $('#q').addEventListener('input', draw);
+  $$('#tierPills [data-tier]').forEach(b => b.addEventListener('click', () => {
+    libTier = +b.dataset.tier;
+    $$('#tierPills [data-tier]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw();
+  }));
 }
 
 /* ================= TEST ================= */
@@ -192,7 +232,7 @@ function renderTestStart() {
     <div class="hero"><h2>اختبر نفسك</h2>
       <p class="lead">هتشوف صورة السونار من غير اسم العلامة. وفي الاختيار من متعدد بتظهر حالات Cases وسط الأسئلة كل 3 أسئلة تقريبًا.</p></div>
     <span class="lbl">القسم</span>
-    <div class="pills" id="catPills" role="group" aria-label="القسم">${[['all', 'الكل'], ...CATS.map(c => [c[0], SHORT[c[0]] || c[1]])].map(([k, n]) => `<button class="pill" data-cat="${k}" aria-pressed="${setup.cat === k}">${n}</button>`).join('')}</div>
+    <div class="pills" id="catPills" role="group" aria-label="القسم">${[['all', 'الكل'], ...CATS.map(c => [c[0], catPill(c)])].map(([k, n]) => `<button class="pill" data-cat="${k}" aria-pressed="${setup.cat === k}">${n}</button>`).join('')}</div>
     <span class="lbl">عدد الأسئلة</span>
     <div class="seg" id="nPills" role="group" aria-label="عدد الأسئلة">${[[10, '10'], [20, '20'], [0, 'الكل']].map(([k, n]) => `<button data-n="${k}" aria-pressed="${setup.n === k}">${n}</button>`).join('')}</div>
     <div class="modes">
@@ -204,7 +244,7 @@ function renderTestStart() {
   $$('.mode').forEach(b => b.addEventListener('click', () => startTest(b.dataset.mode)));
 }
 function buildQuestions(mode) {
-  const pool = CARDS.filter(c => setup.cat === 'all' || c.cat === setup.cat);
+  const pool = CARDS.filter(c => inCat(c, setup.cat));
   const n = setup.n || pool.length + Math.floor(pool.length / 2);
   if (mode === 'recall') return shuffle(pool).slice(0, setup.n || pool.length).map(c => ({ type: 'sign', id: c.id }));
   const ids = new Set(pool.map(c => c.id));
@@ -242,7 +282,7 @@ function record(q, ok) {
   else if (!ok) ids.forEach(id => status[id] = 'again');
   save(); updateStat();
 }
-const answerHTML = c => `<div class="answer"><div class="ans-head"><b>${c.name}</b><span>${c.means}</span></div><div class="facebox"><img src="${img(c, 'back')}" alt="${c.name}"></div></div>`;
+const answerHTML = c => `<div class="answer"><div class="ans-head"><b>${c.name}</b><span>${c.means}</span>${tierTag(c)}</div>${c.note ? `<p class="note">⚠️ ${c.note}</p>` : ''}<div class="facebox"><img src="${img(c, 'back')}" alt="${c.name}"></div></div>`;
 
 function renderQ() {
   if (T.i >= T.qs.length) { renderResult(); return; }
@@ -279,14 +319,14 @@ function renderQ() {
     ${prompt}${qtext}${body}</section>`;
   $('#quit').addEventListener('click', renderTestStart);
   const next = () => { T.i++; T.phase = 'q'; T.picked = null; renderQ(); scrollTop(); };
-  if ($('#reveal')) $('#reveal').addEventListener('click', () => { T.phase = 'a'; renderQ(); const r = $('#res'); if (r) r.scrollIntoView({ block: 'start' }); });
+  if ($('#reveal')) $('#reveal').addEventListener('click', () => { T.phase = 'a'; renderQ(); scrollToEl($('#res')); });
   if ($('#rYes')) $('#rYes').addEventListener('click', () => { record(q, true); next(); });
   if ($('#rNo')) $('#rNo').addEventListener('click', () => { record(q, false); next(); });
   if ($('#nextQ')) $('#nextQ').addEventListener('click', next);
   $$('.opt').forEach(b => b.addEventListener('click', () => {
     T.picked = +b.dataset.n; T.phase = 'a'; const ok = q.opts[T.picked].ok; record(q, ok);
     try { navigator.vibrate && navigator.vibrate(ok ? 15 : [30, 40, 30]); } catch (e) {}
-    renderQ(); const r = $('#res'); if (r) r.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    renderQ(); scrollToEl($('#res'), true);
   }));
   $$('[data-open]').forEach(b => b.addEventListener('click', () => openCard(b.dataset.open)));
 }
