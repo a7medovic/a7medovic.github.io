@@ -1,0 +1,305 @@
+[
+ {
+  "id": "case1",
+  "cards": [
+   "lemon",
+   "banana"
+  ],
+  "stem": "A 20-week anomaly scan shows inward scalloping of the frontal bones on the axial head view. The cerebellum is curved around the brainstem and the cisterna magna is obliterated.",
+  "q": "What is the most likely diagnosis?",
+  "options": [
+   "Open spina bifida (Chiari II malformation)",
+   "Alobar holoprosencephaly",
+   "Isolated mild ventriculomegaly",
+   "Anencephaly"
+  ],
+  "why": "Lemon-shaped skull plus banana-shaped cerebellum points to Chiari II. Think open spina bifida and examine the whole spine for the defect."
+ },
+ {
+  "id": "case2",
+  "cards": [
+   "double-bubble"
+  ],
+  "stem": "At 22 weeks the amniotic fluid is increased. An axial view of the upper abdomen shows two adjacent fluid-filled structures, and the stomach connects through the pylorus to the second one.",
+  "q": "What is the diagnosis, and what should you look for next?",
+  "options": [
+   "Duodenal atresia; look for trisomy 21 and cardiac defects",
+   "Choledochal cyst; look for biliary atresia",
+   "Mesenteric cyst; no further work-up needed",
+   "Oesophageal atresia; look for hydrocephalus"
+  ],
+  "why": "Double-bubble sign means duodenal obstruction or atresia, usually with polyhydramnios. It is associated with Down syndrome and cardiac defects. Always confirm the two bubbles are the stomach and duodenum, not another cystic structure."
+ },
+ {
+  "id": "case3",
+  "cards": [
+   "keyhole",
+   "ballooned-urethra"
+  ],
+  "stem": "A male fetus at 18 weeks has a distended bladder with a dilated posterior urethra, bilateral hydronephrosis, echogenic kidneys and markedly reduced amniotic fluid.",
+  "q": "What is the most likely diagnosis?",
+  "options": [
+   "Lower urinary tract obstruction, most often posterior urethral valves",
+   "Bilateral renal agenesis",
+   "Multicystic dysplastic kidney",
+   "Physiological hydronephrosis"
+  ],
+  "why": "Keyhole sign = distended bladder + dilated posterior urethra. It raises suspicion for LUTO, most often PUV in a male fetus, but it is not diagnostic alone. Reduced urine output explains the oligohydramnios. Follow with serial scans and consider MRI."
+ },
+ {
+  "id": "case4",
+  "cards": [
+   "butterfly"
+  ],
+  "stem": "A 12-week scan shows bilateral, symmetrical echogenic structures filling the lateral ventricles on the axial brain view, like butterfly wings.",
+  "q": "How do you interpret this finding?",
+  "options": [
+   "Normal first-trimester choroid plexus",
+   "Alobar holoprosencephaly",
+   "Ventriculomegaly",
+   "Choroid plexus cysts"
+  ],
+  "why": "The butterfly sign is normal at about 11 to 14 weeks. The abnormal finding is its absence: absent or abnormal choroid plexus is a clue to holoprosencephaly."
+ },
+ {
+  "id": "case5",
+  "cards": [
+   "cyclopia",
+   "proboscis"
+  ],
+  "stem": "A 13-week fetus has a single midline orbit with a tubular, nose-like structure above it.",
+  "q": "Which brain finding do you expect?",
+  "options": [
+   "A single ventricular cavity (alobar holoprosencephaly)",
+   "A banana-shaped cerebellum",
+   "An absent cranial vault",
+   "A hypoplastic vermis with a batwing fourth ventricle"
+  ],
+  "why": "Cyclopia and proboscis are severe midline facial anomalies of the holoprosencephaly spectrum, most often alobar. Always examine the midline brain structures."
+ },
+ {
+  "id": "case6",
+  "cards": [
+   "beret"
+  ],
+  "stem": "At 11 weeks the fetal head has no calvarium. Irregular, lobulated brain tissue lies directly in the amniotic fluid.",
+  "q": "What is the diagnosis?",
+  "options": [
+   "Acrania–exencephaly–anencephaly sequence",
+   "Encephalocele",
+   "Cloverleaf skull",
+   "Normal variant"
+  ],
+  "why": "Beret or shower-cap appearance is exposed, disorganised brain tissue from failure of closure of the anterior neural tube. The prognosis is usually lethal. Confirm the absent vault in multiple planes."
+ },
+ {
+  "id": "case7",
+  "cards": [
+   "frog-eye"
+  ],
+  "stem": "A 20-week scan with polyhydramnios shows prominent, bulging orbits on the coronal face view and no skull bone above them.",
+  "q": "What is the most likely diagnosis?",
+  "options": [
+   "Anencephaly (acrania–exencephaly–anencephaly sequence)",
+   "Craniosynostosis",
+   "Microcephaly",
+   "Buphthalmos"
+  ],
+  "why": "Frog-eye sign is the face view of the acrania–exencephaly–anencephaly sequence. The vault is absent, the orbits look prominent, and polyhydramnios is common."
+ },
+ {
+  "id": "case8",
+  "cards": [
+   "telephone-femur"
+  ],
+  "stem": "A 28-week fetus has short, markedly bowed femora, a narrow thorax with short ribs, flat vertebral bodies, and macrocephaly with frontal bossing.",
+  "q": "What is the most likely diagnosis?",
+  "options": [
+   "Thanatophoric dysplasia",
+   "Isolated femoral bowing, a normal variant",
+   "Congenital vertical talus",
+   "Sirenomelia"
+  ],
+  "why": "A telephone-receiver femur is classically described in thanatophoric dysplasia type I. Do not label isolated bowing as a dysplasia: always assess the whole skeleton."
+ },
+ {
+  "id": "case9",
+  "cards": [
+   "rocker-bottom"
+  ],
+  "stem": "A 20-week fetus has a foot with a convex plantar surface, a prominent heel and a dorsiflexed forefoot on the sagittal view.",
+  "q": "What is the sign, and what should you look for?",
+  "options": [
+   "Rocker-bottom foot (congenital vertical talus); look for neural tube defects and chromosomal anomalies",
+   "Club foot; it is always an isolated finding",
+   "A normal foot; no further assessment is needed",
+   "Sirenomelia; look for fused limbs"
+  ],
+  "why": "Rocker-bottom feet suggest congenital vertical talus. It is not specific, so assess both feet and look for neural tube, CNS and chromosomal anomalies such as trisomy 18."
+ },
+ {
+  "id": "case10",
+  "cards": [
+   "club-foot"
+  ],
+  "stem": "At 20 weeks the left foot is persistently turned inward and downward in every view, with an angulated ankle. The right foot is normal.",
+  "q": "What is the best next step?",
+  "options": [
+   "Look for associated anomalies (for example spina bifida or arthrogryposis) and plan multidisciplinary follow-up",
+   "Reassure that it is always a transient positional finding",
+   "Repeat the scan only at term",
+   "Plan immediate delivery"
+  ],
+  "why": "Club foot (talipes equinovarus) can be isolated, but assess for associated neuromuscular, genetic or syndromic conditions. A flexible, transient positional deformity is not a true club foot."
+ },
+ {
+  "id": "case11",
+  "cards": [
+   "mermaid"
+  ],
+  "stem": "At 15 weeks the lower limbs look fused into a single structure with poorly developed feet. The bladder and external genitalia are not seen, there is a single umbilical artery, and amniotic fluid is severely reduced.",
+  "q": "What is the most likely diagnosis?",
+  "options": [
+   "Sirenomelia (mermaid sequence)",
+   "Thanatophoric dysplasia",
+   "Bilateral renal agenesis alone",
+   "Amniotic band syndrome"
+  ],
+  "why": "Mermaid sign = fused lower limbs with a fish-like appearance, with severe renal, genital and caudal anomalies. It is incompatible with life in most cases. Caudal regression syndrome is the main differential."
+ },
+ {
+  "id": "case12",
+  "cards": [
+   "snowstorm"
+  ],
+  "stem": "A woman at 9 weeks has vaginal bleeding, a uterus larger than dates and a very high serum β-hCG. Ultrasound shows a diffusely echogenic intrauterine mass with many small cystic spaces and no fetus.",
+  "q": "What is the most likely diagnosis?",
+  "options": [
+   "Complete hydatidiform (molar) pregnancy",
+   "Missed miscarriage with retained products",
+   "Tubal ectopic pregnancy",
+   "Subchorionic haematoma"
+  ],
+  "why": "Snow storm sign is highly suggestive of molar pregnancy. Check β-hCG and look for associated findings. Retained products of conception are the main pitfall."
+ },
+ {
+  "id": "case13",
+  "cards": [
+   "donut"
+  ],
+  "stem": "A woman at 6 weeks has a positive β-hCG and pelvic pain. No intrauterine sac is seen. A round adnexal mass with a thick echogenic ring and peripheral colour Doppler flow lies separate from the ovary.",
+  "q": "What is the most likely diagnosis?",
+  "options": [
+   "Ectopic pregnancy",
+   "Corpus luteum",
+   "Haemorrhagic ovarian cyst",
+   "Tubo-ovarian abscess"
+  ],
+  "why": "Donut or bagel sign = an adnexal gestational sac with a thick vascular ring (the ring of fire). A corpus luteum is usually larger and more cystic with a less uniform ring. Confirm with β-hCG and the absence of an intrauterine sac."
+ },
+ {
+  "id": "case14",
+  "cards": [
+   "snowman"
+  ],
+  "stem": "Fetal 4D echocardiography shows a round structure above the heart (a vertical vein) stacked on a round lower structure (the confluence with the left atrium). The right heart looks volume-loaded.",
+  "q": "Which diagnosis fits best?",
+  "options": [
+   "Supracardiac total anomalous pulmonary venous connection",
+   "Transposition of the great arteries",
+   "Atrioventricular septal defect",
+   "Hypoplastic left heart syndrome"
+  ],
+  "why": "Snowman sign is the characteristic 4D appearance of supracardiac TAPVC. It is rare, so confirm with detailed fetal echocardiography and colour Doppler of the pulmonary venous connections."
+ },
+ {
+  "id": "case15",
+  "cards": [
+   "egg-string"
+  ],
+  "stem": "On the outflow tract views of a fetal echocardiogram the aorta and pulmonary artery run parallel and do not cross. The aorta arises anteriorly from the right ventricle.",
+  "q": "What is the most likely diagnosis?",
+  "options": [
+   "Transposition of the great arteries",
+   "Tetralogy of Fallot",
+   "Atrioventricular septal defect",
+   "Total anomalous pulmonary venous connection"
+  ],
+  "why": "Egg-on-a-string appearance is the classic description of TGA (parallel aorta and pulmonary artery). It is mainly a postnatal sign, so confirm with detailed fetal echocardiography."
+ },
+ {
+  "id": "case16",
+  "cards": [
+   "gooseneck"
+  ],
+  "stem": "Fetal echocardiography shows a common atrioventricular valve and a complete atrioventricular septal defect.",
+  "q": "Which chromosomal anomaly is most often associated?",
+  "options": [
+   "Trisomy 21 (Down syndrome)",
+   "Turner syndrome (45,X)",
+   "Klinefelter syndrome",
+   "Triploidy"
+  ],
+  "why": "Gooseneck appearance describes the great-artery alignment in AVSD, classically on postnatal imaging. AVSD is often associated with trisomy 21, so always assess the AV valve and the whole cardiac anatomy."
+ },
+ {
+  "id": "case17",
+  "cards": [
+   "swimming-pool"
+  ],
+  "stem": "A 28-week scan shows a single 2 cm irregular anechoic space in the anterior placenta. Fetal growth and uterine artery Doppler are normal.",
+  "q": "How do you interpret this finding?",
+  "options": [
+   "Placental lake, usually a benign variant when isolated",
+   "Placental abruption",
+   "Partial molar placenta",
+   "Chorioangioma"
+  ],
+  "why": "Swimming-pool appearance = placental lake, a fluid-filled intervillous space. Look at the number and size: multiple or large lakes with growth restriction or abnormal Doppler need further evaluation."
+ },
+ {
+  "id": "case18",
+  "cards": [
+   "question-mark"
+  ],
+  "stem": "On the three-vessel and upper mediastinum view, the ascending aorta and arch are dilated and form a question-mark shape.",
+  "q": "What is the best next step?",
+  "options": [
+   "Comprehensive fetal echocardiography, including outflow tracts, pulmonary artery, aortic arch and ductal flow",
+   "Reassure the patient that it is a normal variant",
+   "Repeat the routine scan at term only",
+   "Check maternal glucose only"
+  ],
+  "why": "The question-mark sign raises suspicion of tetralogy of Fallot, particularly with pulmonary atresia. It is a marker, not a standalone diagnosis, and its absence does not exclude TOF."
+ },
+ {
+  "id": "case19",
+  "cards": [
+   "molar-tooth"
+  ],
+  "stem": "On an axial view of the posterior fossa the fourth ventricle has a batwing shape, the vermis is hypoplastic, and the superior cerebellar peduncles are thick and horizontal.",
+  "q": "Which diagnosis fits best?",
+  "options": [
+   "Joubert syndrome spectrum",
+   "Chiari II malformation",
+   "Trisomy 18",
+   "A normal cerebellum"
+  ],
+  "why": "Molar tooth sign is described in the Joubert syndrome spectrum but is not specific: related ciliopathies can look similar. Confirm with detailed neurosonography and look for associated anomalies."
+ },
+ {
+  "id": "case20",
+  "cards": [
+   "strawberry"
+  ],
+  "stem": "A 20-week fetus has a strawberry-shaped skull, choroid plexus cysts, a cardiac anomaly and growth restriction.",
+  "q": "Which aneuploidy is most likely?",
+  "options": [
+   "Trisomy 18 (Edwards syndrome)",
+   "Trisomy 21 (Down syndrome)",
+   "Monosomy X (Turner syndrome)",
+   "Klinefelter syndrome"
+  ],
+  "why": "A strawberry-shaped skull is characteristic of trisomy 18. Look for the associated anomalies, including choroid plexus cysts, cardiac defects, clefts and growth restriction."
+ }
+]

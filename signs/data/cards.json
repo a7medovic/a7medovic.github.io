@@ -1,0 +1,326 @@
+[
+ {
+  "id": "lemon",
+  "name": "Lemon sign",
+  "short": "Lemon",
+  "means": "Open spina bifida (Chiari II)",
+  "cat": "head",
+  "group": "chiari",
+  "us": [
+   529,
+   318
+  ]
+ },
+ {
+  "id": "banana",
+  "name": "Banana sign",
+  "short": "Banana",
+  "means": "Open spina bifida (Chiari II)",
+  "cat": "head",
+  "group": "chiari",
+  "us": [
+   541,
+   329
+  ]
+ },
+ {
+  "id": "strawberry",
+  "name": "Strawberry-shaped skull",
+  "short": "Strawberry",
+  "means": "Trisomy 18 (Edwards syndrome)",
+  "cat": "head",
+  "group": null,
+  "us": [
+   450,
+   296
+  ]
+ },
+ {
+  "id": "molar-tooth",
+  "name": "Molar tooth sign",
+  "short": "Molar tooth",
+  "means": "Joubert syndrome spectrum",
+  "cat": "head",
+  "group": null,
+  "us": [
+   524,
+   336
+  ]
+ },
+ {
+  "id": "cloverleaf",
+  "name": "Cloverleaf skull",
+  "short": "Cloverleaf",
+  "means": "Severe craniosynostosis / skeletal dysplasia",
+  "cat": "head",
+  "group": null,
+  "us": [
+   448,
+   324
+  ]
+ },
+ {
+  "id": "frog-eye",
+  "name": "Frog-eye sign",
+  "short": "Frog eye",
+  "means": "Acrania–exencephaly–anencephaly sequence",
+  "cat": "head",
+  "group": "acrania",
+  "us": [
+   510,
+   354
+  ]
+ },
+ {
+  "id": "beret",
+  "name": "Beret / shower-cap appearance",
+  "short": "Beret",
+  "means": "Acrania–exencephaly–anencephaly sequence",
+  "cat": "head",
+  "group": "acrania",
+  "us": [
+   477,
+   304
+  ]
+ },
+ {
+  "id": "butterfly",
+  "name": "Butterfly sign",
+  "short": "Butterfly",
+  "means": "Normal first-trimester choroid plexus",
+  "cat": "head",
+  "group": null,
+  "us": [
+   464,
+   324
+  ]
+ },
+ {
+  "id": "cyclopia",
+  "name": "Cyclopia (single-eye appearance)",
+  "short": "Cyclopia",
+  "means": "Alobar holoprosencephaly",
+  "cat": "head",
+  "group": "hpe",
+  "us": [
+   455,
+   336
+  ]
+ },
+ {
+  "id": "proboscis",
+  "name": "Proboscis",
+  "short": "Proboscis",
+  "means": "Holoprosencephaly (most often alobar)",
+  "cat": "head",
+  "group": "hpe",
+  "us": [
+   452,
+   333
+  ]
+ },
+ {
+  "id": "u-spine",
+  "name": "U-shaped spinal curvature",
+  "short": "U-spine",
+  "means": "Descriptive sign that can accompany spinal anomalies",
+  "cat": "msk",
+  "group": null,
+  "us": [
+   584,
+   313
+  ]
+ },
+ {
+  "id": "telephone-femur",
+  "name": "Telephone-receiver femur",
+  "short": "Telephone femur",
+  "means": "Thanatophoric dysplasia type I",
+  "cat": "msk",
+  "group": null,
+  "us": [
+   494,
+   273
+  ]
+ },
+ {
+  "id": "rocker-bottom",
+  "name": "Rocker-bottom feet",
+  "short": "Rocker-bottom",
+  "means": "Congenital vertical talus",
+  "cat": "msk",
+  "group": null,
+  "us": [
+   321,
+   243
+  ]
+ },
+ {
+  "id": "club-foot",
+  "name": "Club foot (talipes)",
+  "short": "Club foot",
+  "means": "Talipes equinovarus",
+  "cat": "msk",
+  "group": null,
+  "us": [
+   574,
+   255
+  ]
+ },
+ {
+  "id": "mermaid",
+  "name": "Mermaid sign (sirenomelia)",
+  "short": "Mermaid",
+  "means": "Sirenomelia",
+  "cat": "msk",
+  "group": null,
+  "us": [
+   529,
+   254
+  ]
+ },
+ {
+  "id": "double-bubble",
+  "name": "Double-bubble sign",
+  "short": "Double bubble",
+  "means": "Duodenal obstruction / atresia",
+  "cat": "abd",
+  "group": null,
+  "us": [
+   434,
+   332
+  ]
+ },
+ {
+  "id": "keyhole",
+  "name": "Keyhole sign",
+  "short": "Keyhole",
+  "means": "Lower urinary tract obstruction (most often PUV)",
+  "cat": "abd",
+  "group": "luto",
+  "us": [
+   452,
+   339
+  ]
+ },
+ {
+  "id": "ballooned-urethra",
+  "name": "Ballooned posterior urethra",
+  "short": "Ballooned urethra",
+  "means": "Lower urinary tract obstruction (most often PUV)",
+  "cat": "abd",
+  "group": "luto",
+  "us": [
+   339,
+   233
+  ]
+ },
+ {
+  "id": "gooseneck",
+  "name": "Gooseneck appearance",
+  "short": "Gooseneck",
+  "means": "Atrioventricular septal defect (AVSD)",
+  "cat": "heart",
+  "group": null,
+  "us": [
+   463,
+   318
+  ]
+ },
+ {
+  "id": "snowman",
+  "name": "Snowman sign",
+  "short": "Snowman",
+  "means": "Supracardiac TAPVC",
+  "cat": "heart",
+  "group": null,
+  "us": [
+   572,
+   284
+  ]
+ },
+ {
+  "id": "boot-heart",
+  "name": "Boot-shaped heart",
+  "short": "Boot heart",
+  "means": "Left-sided heart disease (most commonly HLHS), per the card",
+  "cat": "heart",
+  "group": null,
+  "us": [
+   567,
+   299
+  ]
+ },
+ {
+  "id": "question-mark",
+  "name": "Question mark sign",
+  "short": "Question mark",
+  "means": "Tetralogy of Fallot (esp. with pulmonary atresia)",
+  "cat": "heart",
+  "group": null,
+  "us": [
+   536,
+   354
+  ]
+ },
+ {
+  "id": "egg-string",
+  "name": "Egg-on-a-string appearance",
+  "short": "Egg on a string",
+  "means": "Transposition of the great arteries",
+  "cat": "heart",
+  "group": null,
+  "us": [
+   294,
+   228
+  ]
+ },
+ {
+  "id": "snowstorm",
+  "name": "Snow storm sign",
+  "short": "Snow storm",
+  "means": "Molar pregnancy (hydatidiform mole)",
+  "cat": "preg",
+  "group": null,
+  "us": [
+   564,
+   266
+  ]
+ },
+ {
+  "id": "donut",
+  "name": "Donut / bagel sign",
+  "short": "Donut",
+  "means": "Ectopic pregnancy",
+  "cat": "preg",
+  "group": null,
+  "us": [
+   587,
+   272
+  ]
+ },
+ {
+  "id": "swimming-pool",
+  "name": "Swimming-pool appearance",
+  "short": "Swimming pool",
+  "means": "Placental lake",
+  "cat": "preg",
+  "group": null,
+  "us": [
+   579,
+   333
+  ]
+ },
+ {
+  "id": "hourglass",
+  "name": "Hourglass sign",
+  "short": "Hourglass",
+  "means": "Descriptive constriction (context dependent)",
+  "cat": "preg",
+  "group": null,
+  "us": [
+   536,
+   306
+  ]
+ }
+]
