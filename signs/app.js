@@ -13,6 +13,19 @@ const CATS = [
   ['preg', 'الحمل والمشيمة وعنق الرحم'],
 ];
 const catName = id => (CATS.find(c => c[0] === id) || [])[1] || '';
+/* أسماء قصيرة للأزرار (الصف بيتسحب أفقي) */
+const SHORT = { head: 'الرأس والوجه', msk: 'العمود والأطراف', abd: 'البطن والكلى', heart: 'القلب', preg: 'الحمل والمشيمة' };
+const I = {
+  prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  flip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/></svg>',
+  search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>',
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  mcq: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h6M13 16h6"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3.5" width="12" height="15" rx="2.5"/><path d="M5 7v11a2.5 2.5 0 0 0 2.5 2.5H15"/></svg>',
+};
+const CIRC = 94.25; // محيط دايرة نص قطرها 15
 
 let CARDS = [], CASES = [];
 const byId = id => CARDS.find(c => c.id === id);
@@ -25,8 +38,11 @@ let status = {};
 try { status = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { status = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(status)); } catch (e) {} };
 function updateStat() {
-  $('#statNum').textContent = CARDS.filter(c => status[c.id] === 'known').length + '/' + CARDS.length;
+  const known = CARDS.filter(c => status[c.id] === 'known').length;
+  $('#statNum').textContent = known + '/' + CARDS.length;
+  $('#statRing').style.strokeDashoffset = String(CIRC * (1 - (CARDS.length ? known / CARDS.length : 0)));
 }
+const scrollTop = () => app.scrollTo(0, 0);
 
 /* ---------- state ---------- */
 let view = 'learn', idx = 0, flipped = false, weakOnly = false, catFilter = 'all', T = null;
@@ -40,19 +56,27 @@ const preload = c => { if (!c) return; [img(c, 'front'), img(c, 'back')].forEach
 /* ================= LEARN ================= */
 function renderLearn() {
   view = 'learn';
+  app.classList.add('fill');
+  const review = CARDS.filter(c => status[c.id] !== 'known').length;
   app.innerHTML = `<section class="learn">
-    <div class="filters">
-      <select class="sel" id="catSel" aria-label="القسم"><option value="all">كل الأقسام</option>${CATS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('')}</select>
-      <label class="weak"><input type="checkbox" id="weakOnly"> <span>للمراجعة بس</span></label>
+    <div class="pills" id="catPills" role="group" aria-label="القسم">
+      <button class="pill review" id="weakOnly" aria-pressed="${weakOnly}" title="العلامات اللي لسه ما حفظتهاش"><span class="dot again"></span>للمراجعة <span class="n">${review}</span></button>
+      ${[['all', 'الكل'], ...CATS.map(c => [c[0], SHORT[c[0]] || c[1]])].map(([k, n]) => `<button class="pill" data-cat="${k}" aria-pressed="${catFilter === k}">${n}</button>`).join('')}
     </div>
     <div class="chips" id="chips" aria-label="العلامات"></div>
     <div class="stage"><div class="card" id="card" role="button" tabindex="0" aria-label="اقلب الكارت"><div class="inner"><div class="face" id="ff"></div><div class="face back" id="fb"></div></div></div></div>
-    <div class="slot"><p class="hint" id="hint">اضغط على الكارت عشان تقلبه، واسحب يمين أو شمال للتالي</p>
-      <div class="grade" id="grade"><button class="btn bad" id="gAgain">لسه محتاج أراجع</button><button class="btn good" id="gKnown">حفظتها</button></div></div>
-    <div class="nav"><button class="btn ghost" id="prev">→ السابق</button><span class="count" id="count"></span><button class="btn ghost" id="next">التالي ←</button></div>
+    <div class="dock">
+      <button class="btn icon ghost" id="prev" aria-label="السابق" title="السابق">${I.prev}</button>
+      <div class="center" id="dockMid">
+        <button class="btn primary" id="flipBtn">${I.flip}<span>اقلب الكارت</span></button>
+        <button class="btn bad" id="gAgain" hidden>لسه بذاكرها</button>
+        <button class="btn good" id="gKnown" hidden>حفظتها</button>
+      </div>
+      <button class="btn icon ghost" id="next" aria-label="التالي" title="التالي">${I.next}</button>
+    </div>
+    <div class="meta-row"><span class="count" id="count"></span><p class="hint" id="hint">اضغط على الكارت تقلبه، واسحب للتالي</p></div>
   </section>`;
-  $('#catSel').value = catFilter;
-  $('#weakOnly').checked = weakOnly;
+  $('#flipBtn').addEventListener('click', toggleFlip);
   $('#card').addEventListener('click', () => { if (!window.__swipedGuard) toggleFlip(); });
   $('#card').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); } });
   let sx = 0, sy = 0, swiped = false;
@@ -67,19 +91,25 @@ function renderLearn() {
   $('#next').addEventListener('click', () => moveTo(() => idx = (idx + 1) % list().length));
   $('#gAgain').addEventListener('click', () => grade('again'));
   $('#gKnown').addEventListener('click', () => grade('known'));
-  $('#catSel').addEventListener('change', e => {
-    catFilter = e.target.value;
-    if (!list().length) { weakOnly = false; $('#weakOnly').checked = false; }
+  $$('#catPills [data-cat]').forEach(b => b.addEventListener('click', () => {
+    catFilter = b.dataset.cat;
+    $$('#catPills [data-cat]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (!list().length) setWeak(false);
     idx = 0; flipped = false; fill(); meta(); applyFlip();
-  });
-  $('#weakOnly').addEventListener('change', e => {
-    weakOnly = e.target.checked;
-    if (!list().length) { weakOnly = false; e.target.checked = false; toast('كل العلامات في القسم ده محفوظة. جرّب الاختبار.'); return; }
+    b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  $('#weakOnly').addEventListener('click', () => {
+    setWeak(!weakOnly);
+    if (!list().length) { setWeak(false); toast('كل العلامات في القسم ده محفوظة. جرّب الاختبار.'); return; }
     idx = 0; flipped = false; fill(); meta(); applyFlip();
   });
   if (!list().length) { weakOnly = false; catFilter = 'all'; }
   idx = Math.min(idx, list().length - 1);
   flipped = false; fill(); meta(); applyFlip();
+}
+function setWeak(on) {
+  weakOnly = on;
+  const b = $('#weakOnly'); if (b) b.setAttribute('aria-pressed', on);
 }
 function fill() {
   const L = list(), c = L[idx]; if (!c) return;
@@ -89,13 +119,16 @@ function fill() {
 }
 function applyFlip() {
   $('#card').classList.toggle('flipped', flipped);
-  $('#grade').classList.toggle('show', flipped);
-  $('#hint').hidden = flipped;
+  $('#flipBtn').hidden = flipped;
+  $('#gAgain').hidden = !flipped;
+  $('#gKnown').hidden = !flipped;
+  $('#hint').textContent = flipped ? 'قيّم نفسك، أو اضغط على الكارت ترجّعه' : 'اضغط على الكارت تقلبه، واسحب للتالي';
 }
 function meta() {
   const L = list();
   $('#count').textContent = (idx + 1) + ' / ' + L.length;
-  $('#chips').innerHTML = L.map((c, i) => `<button class="chip ${status[c.id] || ''} ${i === idx ? 'on' : ''}" data-i="${i}"><img src="${icon(c)}" alt="" loading="lazy"><i></i>${c.short}</button>`).join('');
+  $('#chips').innerHTML = L.map((c, i) => `<button class="chip ${status[c.id] || ''} ${i === idx ? 'on' : ''}" data-i="${i}"><img src="${icon(c)}" alt="" loading="lazy"><span class="dot"></span>${c.short}</button>`).join('');
+  const rv = $('#weakOnly .n'); if (rv) rv.textContent = CARDS.filter(c => status[c.id] !== 'known').length;
   $$('.chip').forEach(b => b.addEventListener('click', () => moveTo(() => idx = +b.dataset.i)));
   const on = $('.chip.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
 }
@@ -108,7 +141,7 @@ function moveTo(setter) {
 function grade(s) {
   const c = list()[idx]; status[c.id] = s; save(); updateStat();
   if (weakOnly && s === 'known') {
-    moveTo(() => { if (!list().length) { weakOnly = false; $('#weakOnly').checked = false; idx = 0; toast('خلصت كل اللي محتاج مراجعة. برافو!'); } else idx = idx % list().length; });
+    moveTo(() => { if (!list().length) { setWeak(false); idx = 0; toast('خلصت كل اللي محتاج مراجعة. برافو!'); } else idx = idx % list().length; });
   } else moveTo(() => idx = (idx + 1) % list().length);
 }
 function openCard(id) {
@@ -120,26 +153,54 @@ function openCard(id) {
 /* ================= LIBRARY ================= */
 function renderLib() {
   view = 'lib';
-  app.innerHTML = `<section class="lib">${CATS.map(([k, n]) => `<h2>${n}</h2><div class="grid">${CARDS.filter(c => c.cat === k).map(c => `<button class="tile ${status[c.id] || ''}" data-id="${c.id}"><img src="${icon(c)}" alt="" loading="lazy"><span>${c.short}</span></button>`).join('')}</div>`).join('')}</section>`;
-  $$('.tile').forEach(b => b.addEventListener('click', () => openCard(b.dataset.id)));
+  const known = CARDS.filter(c => status[c.id] === 'known').length;
+  const again = CARDS.filter(c => status[c.id] === 'again').length;
+  const pct = n => (CARDS.length ? n / CARDS.length * 100 : 0);
+  app.innerHTML = `<section class="lib">
+    <div class="libtop">
+      <label class="search">${I.search}<input id="q" type="search" placeholder="ابحث باسم العلامة أو اللي بتدل عليه" aria-label="بحث" autocomplete="off"></label>
+    </div>
+    <div class="summary">
+      <span class="big">${known}<small style="font-size:14px;color:var(--muted)">/${CARDS.length}</small></span>
+      <div class="meta"><b>العلامات اللي حفظتها</b>
+        <div class="legend"><span><i class="dot known"></i>حفظتها ${known}</span><span><i class="dot again"></i>للمراجعة ${again}</span><span><i class="dot"></i>لسه ${CARDS.length - known - again}</span></div>
+        <div class="progress"><i class="k" style="width:${pct(known)}%"></i><i class="a" style="width:${pct(again)}%"></i></div>
+      </div>
+    </div>
+    <div id="libList"></div>
+  </section>`;
+  const draw = q => {
+    const t = q.trim().toLowerCase();
+    const match = c => !t || [c.name, c.short, c.means].some(x => (x || '').toLowerCase().includes(t));
+    const html = CATS.map(([k, n]) => {
+      const all = CARDS.filter(c => c.cat === k), shown = all.filter(match);
+      if (!shown.length) return '';
+      const done = all.filter(c => status[c.id] === 'known').length;
+      return `<div class="sec"><h2>${n}</h2><span>${done}/${all.length}</span></div><div class="grid">${shown.map(c => `<button class="tile ${status[c.id] || ''}" data-id="${c.id}"><span class="dot"></span><img src="${icon(c)}" alt="" loading="lazy"><span>${c.short}</span></button>`).join('')}</div>`;
+    }).join('');
+    $('#libList').innerHTML = html || '<p class="empty">مفيش علامة بالاسم ده.</p>';
+    $$('.tile').forEach(b => b.addEventListener('click', () => openCard(b.dataset.id)));
+  };
+  draw('');
+  $('#q').addEventListener('input', e => draw(e.target.value));
 }
 
 /* ================= TEST ================= */
 function renderTestStart() {
   view = 'test'; T = null;
   app.innerHTML = `<section class="tstart">
-    <h2>اختبر نفسك</h2>
-    <p class="lead">هتشوف صورة السونار من غير اسم العلامة. في الاختيار من متعدد بتظهر وسط الأسئلة حالات Cases كل 3 أسئلة تقريبًا.</p>
-    <div class="lbl">القسم</div>
-    <div class="opt-row" id="catPills">${[['all', 'الكل'], ...CATS].map(([k, n]) => `<button class="pill" data-cat="${k}" aria-pressed="${setup.cat === k}">${n}</button>`).join('')}</div>
-    <div class="lbl">عدد الأسئلة</div>
-    <div class="opt-row" id="nPills">${[[10, '10'], [20, '20'], [0, 'الكل']].map(([k, n]) => `<button class="pill" data-n="${k}" aria-pressed="${setup.n === k}">${n}</button>`).join('')}</div>
+    <div class="hero"><h2>اختبر نفسك</h2>
+      <p class="lead">هتشوف صورة السونار من غير اسم العلامة. وفي الاختيار من متعدد بتظهر حالات Cases وسط الأسئلة كل 3 أسئلة تقريبًا.</p></div>
+    <span class="lbl">القسم</span>
+    <div class="pills" id="catPills" role="group" aria-label="القسم">${[['all', 'الكل'], ...CATS.map(c => [c[0], SHORT[c[0]] || c[1]])].map(([k, n]) => `<button class="pill" data-cat="${k}" aria-pressed="${setup.cat === k}">${n}</button>`).join('')}</div>
+    <span class="lbl">عدد الأسئلة</span>
+    <div class="seg" id="nPills" role="group" aria-label="عدد الأسئلة">${[[10, '10'], [20, '20'], [0, 'الكل']].map(([k, n]) => `<button data-n="${k}" aria-pressed="${setup.n === k}">${n}</button>`).join('')}</div>
     <div class="modes">
-      <button class="mode" data-mode="mcq"><b>اختيار من متعدد + حالات</b><span>اختار اسم العلامة، وحل حالات سريرية بينهم</span></button>
-      <button class="mode" data-mode="recall"><b>فلاش كارد</b><span>فكّر الأول، اكشف الإجابة، وقيّم نفسك</span></button>
+      <button class="mode" data-mode="mcq"><span class="ic">${I.mcq}</span><span class="tx"><b>اختيار من متعدد + حالات</b><span>اختار اسم العلامة، وحل حالات سريرية بينهم</span></span>${I.chev}</button>
+      <button class="mode" data-mode="recall"><span class="ic pk">${I.cards}</span><span class="tx"><b>فلاش كارد</b><span>فكّر الأول، اكشف الإجابة، وقيّم نفسك</span></span>${I.chev}</button>
     </div></section>`;
   $$('#catPills .pill').forEach(b => b.addEventListener('click', () => { setup.cat = b.dataset.cat; $$('#catPills .pill').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
-  $$('#nPills .pill').forEach(b => b.addEventListener('click', () => { setup.n = +b.dataset.n; $$('#nPills .pill').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+  $$('#nPills button').forEach(b => b.addEventListener('click', () => { setup.n = +b.dataset.n; $$('#nPills button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
   $$('.mode').forEach(b => b.addEventListener('click', () => startTest(b.dataset.mode)));
 }
 function buildQuestions(mode) {
@@ -201,7 +262,7 @@ function renderQ() {
     const o = q.opts.map((x, n) => {
       let cls = '';
       if (T.phase === 'a') { if (x.ok) cls = 'good'; else if (n === T.picked) cls = 'bad'; }
-      return `<button class="opt ${cls}" data-n="${n}" ${T.phase === 'a' ? 'disabled' : ''} dir="auto">${x.t}</button>`;
+      return `<button class="opt ${cls}" data-n="${n}" ${T.phase === 'a' ? 'disabled' : ''}><span class="k">${'ABCDEF'[n]}</span><span>${x.t}</span></button>`;
     }).join('');
     let after = '';
     if (T.phase === 'a') {
@@ -214,10 +275,10 @@ function renderQ() {
     body = `<div class="opts">${o}</div>${after}`;
   }
   app.innerHTML = `<section class="tq">
-    <div class="tbar"><span>سؤال ${T.i + 1} من ${T.qs.length}</span><div class="bar"><i style="width:${T.i / T.qs.length * 100}%"></i></div><button class="link" id="quit">خروج</button></div>
+    <div class="tbar"><button class="btn icon ghost" id="quit" aria-label="خروج من الاختبار" title="خروج">${I.close}</button><div class="bar"><i style="width:${T.i / T.qs.length * 100}%"></i></div><span class="num">${T.i + 1} / ${T.qs.length}</span></div>
     ${prompt}${qtext}${body}</section>`;
   $('#quit').addEventListener('click', renderTestStart);
-  const next = () => { T.i++; T.phase = 'q'; T.picked = null; renderQ(); window.scrollTo(0, 0); };
+  const next = () => { T.i++; T.phase = 'q'; T.picked = null; renderQ(); scrollTop(); };
   if ($('#reveal')) $('#reveal').addEventListener('click', () => { T.phase = 'a'; renderQ(); const r = $('#res'); if (r) r.scrollIntoView({ block: 'start' }); });
   if ($('#rYes')) $('#rYes').addEventListener('click', () => { record(q, true); next(); });
   if ($('#rNo')) $('#rNo').addEventListener('click', () => { record(q, false); next(); });
@@ -235,10 +296,12 @@ function renderResult() {
   const msg = ok === total ? 'ممتاز، كله صح' : ok >= total * 0.6 ? 'كويس، راجع اللي فاتك' : 'محتاج مراجعة تانية، ابدأ بالكروت اللي تحت';
   const label = q => q.type === 'sign' ? byId(q.id).name : 'Case: ' + CASES.find(x => x.id === q.id).cards.map(id => byId(id).short).join(' / ');
   const first = q => q.type === 'sign' ? q.id : CASES.find(x => x.id === q.id).cards[0];
+  const off = CIRC * (1 - (total ? ok / total : 0));
   app.innerHTML = `<section class="tres">
-    <p class="score">${ok}<span>/ ${total}</span></p><h2>${msg}</h2>
-    ${missed.length ? `<ul class="missed">${missed.map(x => `<li><span class="nm">${label(x.q)}</span><button class="btn ghost" data-open="${first(x.q)}">افتح الكارت</button></li>`).join('')}</ul>` : '<p class="lead">مفيش حاجة تتراجع.</p>'}
-    <div class="row"><button class="btn primary" id="again">اختبار تاني</button><button class="btn ghost" id="toLearn">ارجع للمذاكرة</button></div></section>`;
+    <div class="score"><div class="ringbig"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="val" cx="18" cy="18" r="15" style="stroke-dashoffset:${off}"/></svg><b>${ok}/${total}</b></div>
+      <div><h2>${msg}</h2><p>${missed.length ? `فاتك ${missed.length} — افتح الكارت وراجعه` : 'مفيش حاجة تتراجع'}</p></div></div>
+    ${missed.length ? `<ul class="missed">${missed.map(x => `<li><span class="nm">${label(x.q)}</span><button class="btn ghost" data-open="${first(x.q)}">افتح الكارت</button></li>`).join('')}</ul>` : ''}
+    <div class="row" style="margin-top:14px"><button class="btn primary" id="again">اختبار تاني</button><button class="btn ghost" id="toLearn">ارجع للمذاكرة</button></div></section>`;
   $('#again').addEventListener('click', () => startTest(T.mode));
   $('#toLearn').addEventListener('click', () => show('learn'));
   $$('[data-open]').forEach(b => b.addEventListener('click', () => openCard(b.dataset.open)));
@@ -249,8 +312,9 @@ const TABS = { learn: '#tabLearn', lib: '#tabLib', test: '#tabTest' };
 function show(v) {
   Object.entries(TABS).forEach(([k, s]) => $(s).setAttribute('aria-selected', k === v));
   if (location.hash !== '#' + v) { try { location.hash = v; } catch (e) {} }
+  app.classList.remove('fill');
   if (v === 'learn') renderLearn(); else if (v === 'lib') renderLib(); else renderTestStart();
-  window.scrollTo(0, 0);
+  scrollTop();
 }
 Object.entries(TABS).forEach(([k, s]) => $(s).addEventListener('click', () => { if (view !== k) show(k); }));
 window.addEventListener('hashchange', () => {
@@ -259,6 +323,7 @@ window.addEventListener('hashchange', () => {
 });
 document.addEventListener('keydown', e => {
   if (view !== 'learn' || !$('#next') || e.target.closest('select,input')) return;
+  if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); toggleFlip(); return; }
   if (e.key === 'ArrowLeft') $('#next').click();
   else if (e.key === 'ArrowRight') $('#prev').click();
   else if (flipped && e.key === '1') grade('again');

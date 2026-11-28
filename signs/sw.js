@@ -1,5 +1,5 @@
 /* Service worker: precaches the whole app so it works offline. Bump happens automatically when files change. */
-const VERSION = 'e19aaa5e11';
+const VERSION = '8a0c0f1669';
 const CACHE = 'us-signs-' + VERSION;
 const ASSETS = [
  "./",
