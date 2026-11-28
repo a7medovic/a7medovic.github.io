@@ -43,18 +43,26 @@ function renderLearn() {
   app.innerHTML = `<section class="learn">
     <div class="filters">
       <select class="sel" id="catSel" aria-label="القسم"><option value="all">كل الأقسام</option>${CATS.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('')}</select>
-      <label class="weak"><input type="checkbox" id="weakOnly"> اللي لسه محفظتوش بس</label>
+      <label class="weak"><input type="checkbox" id="weakOnly"> <span>للمراجعة بس</span></label>
     </div>
     <div class="chips" id="chips" aria-label="العلامات"></div>
     <div class="stage"><div class="card" id="card" role="button" tabindex="0" aria-label="اقلب الكارت"><div class="inner"><div class="face" id="ff"></div><div class="face back" id="fb"></div></div></div></div>
-    <p class="hint" id="hint"></p>
-    <div class="grade" id="grade"><button class="btn bad" id="gAgain">لسه محتاج أراجع (1)</button><button class="btn good" id="gKnown">حفظتها (2)</button></div>
+    <div class="slot"><p class="hint" id="hint">اضغط على الكارت عشان تقلبه، واسحب يمين أو شمال للتالي</p>
+      <div class="grade" id="grade"><button class="btn bad" id="gAgain">لسه محتاج أراجع</button><button class="btn good" id="gKnown">حفظتها</button></div></div>
     <div class="nav"><button class="btn ghost" id="prev">→ السابق</button><span class="count" id="count"></span><button class="btn ghost" id="next">التالي ←</button></div>
   </section>`;
   $('#catSel').value = catFilter;
   $('#weakOnly').checked = weakOnly;
-  $('#card').addEventListener('click', toggleFlip);
+  $('#card').addEventListener('click', () => { if (!window.__swipedGuard) toggleFlip(); });
   $('#card').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); } });
+  let sx = 0, sy = 0, swiped = false;
+  const cardEl = $('#card');
+  cardEl.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; swiped = false; });
+  cardEl.addEventListener('pointerup', e => {
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dy) < 60) { window.__swipedGuard = true; setTimeout(() => window.__swipedGuard = false, 350); $(dx < 0 ? '#next' : '#prev').click(); }
+  });
+  cardEl.addEventListener('click', () => { window.__swipedGuard = false; });
   $('#prev').addEventListener('click', () => moveTo(() => idx = (idx - 1 + list().length) % list().length));
   $('#next').addEventListener('click', () => moveTo(() => idx = (idx + 1) % list().length));
   $('#gAgain').addEventListener('click', () => grade('again'));
@@ -82,7 +90,7 @@ function fill() {
 function applyFlip() {
   $('#card').classList.toggle('flipped', flipped);
   $('#grade').classList.toggle('show', flipped);
-  $('#hint').textContent = flipped ? '' : 'اضغط على الكارت عشان تقلبه';
+  $('#hint').hidden = flipped;
 }
 function meta() {
   const L = list();
@@ -183,11 +191,12 @@ function renderQ() {
     ? `<div class="casebox"><small>CASE</small><p>${k.stem}</p></div>`
     : `<div class="shot"><img src="${img(c, 'us')}" alt="صورة سونار"></div>`;
   const qtext = isCase ? `<h2 class="qtext en">${k.q}</h2>` : `<h2 class="qtext">العلامة دي اسمها إيه؟</h2>`;
+  const last = T.i + 1 >= T.qs.length;
   let body = '';
   if (T.mode === 'recall') {
     body = T.phase === 'q'
-      ? `<button class="btn primary" id="reveal">اكشف الإجابة</button>`
-      : `${answerHTML(c)}<div class="row"><button class="btn bad" id="rNo">نسيتها</button><button class="btn good" id="rYes">افتكرتها</button></div>`;
+      ? `<div class="nextbar"><button class="btn primary" id="reveal">اكشف الإجابة</button></div>`
+      : `<div class="answer" id="res">${answerHTML(c)}</div><div class="nextbar"><button class="btn bad" id="rNo">نسيتها</button><button class="btn good" id="rYes">افتكرتها</button></div>`;
   } else {
     const o = q.opts.map((x, n) => {
       let cls = '';
@@ -196,11 +205,11 @@ function renderQ() {
     }).join('');
     let after = '';
     if (T.phase === 'a') {
-      const last = T.i + 1 >= T.qs.length;
-      after = isCase
+      const ok = q.opts[T.picked].ok, right = q.opts.find(x => x.ok).t;
+      const fb = ok ? `<div class="fb good">صح ✓</div>` : `<div class="fb bad">غلط. الإجابة الصح: <b>${right}</b></div>`;
+      after = `<div id="res">${fb}` + (isCase
         ? `<p class="why">${k.why}</p><div class="rel">${k.cards.map(id => `<button class="btn ghost" data-open="${id}">راجع الكارت: ${byId(id).short}</button>`).join('')}</div>`
-        : answerHTML(c);
-      after += `<button class="btn primary" id="nextQ">${last ? 'شوف النتيجة' : 'السؤال التالي'}</button>`;
+        : answerHTML(c)) + `</div><div class="nextbar"><button class="btn primary" id="nextQ">${last ? 'شوف النتيجة' : 'السؤال التالي'}</button></div>`;
     }
     body = `<div class="opts">${o}</div>${after}`;
   }
@@ -209,11 +218,15 @@ function renderQ() {
     ${prompt}${qtext}${body}</section>`;
   $('#quit').addEventListener('click', renderTestStart);
   const next = () => { T.i++; T.phase = 'q'; T.picked = null; renderQ(); window.scrollTo(0, 0); };
-  if ($('#reveal')) $('#reveal').addEventListener('click', () => { T.phase = 'a'; renderQ(); });
+  if ($('#reveal')) $('#reveal').addEventListener('click', () => { T.phase = 'a'; renderQ(); const r = $('#res'); if (r) r.scrollIntoView({ block: 'start' }); });
   if ($('#rYes')) $('#rYes').addEventListener('click', () => { record(q, true); next(); });
   if ($('#rNo')) $('#rNo').addEventListener('click', () => { record(q, false); next(); });
   if ($('#nextQ')) $('#nextQ').addEventListener('click', next);
-  $$('.opt').forEach(b => b.addEventListener('click', () => { T.picked = +b.dataset.n; T.phase = 'a'; record(q, q.opts[T.picked].ok); renderQ(); }));
+  $$('.opt').forEach(b => b.addEventListener('click', () => {
+    T.picked = +b.dataset.n; T.phase = 'a'; const ok = q.opts[T.picked].ok; record(q, ok);
+    try { navigator.vibrate && navigator.vibrate(ok ? 15 : [30, 40, 30]); } catch (e) {}
+    renderQ(); const r = $('#res'); if (r) r.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  }));
   $$('[data-open]').forEach(b => b.addEventListener('click', () => openCard(b.dataset.open)));
 }
 function renderResult() {

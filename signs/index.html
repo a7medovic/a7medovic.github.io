@@ -6,6 +6,7 @@
 <title>علامات السونار</title>
 <meta name="description" content="فلاش كارد واختبارات وحالات عن أشهر علامات السونار، تشتغل أوفلاين.">
 <meta name="theme-color" content="#0a1117">
+<meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -22,18 +23,18 @@
     <p>علامات السونار: كارت، انفوجرافيك، اختبار، وحالات</p>
   </div>
   <div class="side">
-    <div class="stat" title="العلامات اللي حفظتها"><b id="statNum">0/0</b><span>حفظتها</span></div>
     <button class="install" id="installBtn" hidden>ثبّت التطبيق</button>
+    <div class="stat" title="العلامات اللي حفظتها"><span>حفظتها</span><b id="statNum">0/0</b></div>
   </div>
 </header>
 <p class="iosnote" id="iosNote" hidden>على الآيفون: اضغط زرار المشاركة ثم "Add to Home Screen" عشان يشتغل زي التطبيق وأوفلاين.</p>
-<nav class="tabs" role="tablist" aria-label="الأقسام">
-  <button class="tab" id="tabLearn" role="tab" aria-selected="true">مذاكرة</button>
-  <button class="tab" id="tabLib" role="tab" aria-selected="false">المكتبة</button>
-  <button class="tab" id="tabTest" role="tab" aria-selected="false">اختبار</button>
-</nav>
 <main id="app" aria-live="polite"></main>
 <div class="toast" id="toast" role="status" hidden></div>
+<nav class="bnav" role="tablist" aria-label="الأقسام">
+  <button class="tab" id="tabLearn" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M9 12h6M13 9l3 3-3 3"/></svg><span>مذاكرة</span></button>
+  <button class="tab" id="tabLib" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>المكتبة</span></button>
+  <button class="tab" id="tabTest" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l2 2 3-3M5 15l2 2 3-3M13 8h7M13 16h7"/></svg><span>اختبار</span></button>
+</nav>
 <footer class="credit"><a href="https://eyadaty-app.web.app/" target="_blank" rel="noopener">Made with love by A7medovic</a></footer>
 <script src="app.js"></script>
 </body>
