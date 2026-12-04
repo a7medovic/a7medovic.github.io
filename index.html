@@ -2789,9 +2789,17 @@ re2js/build/index.js:
   }
 
   /* ---- file download (a normal browser download outside Claude) ---- */
+  // Real file types, so phones keep the right extension (a .pptx sent as
+  // application/zip gets saved as ".pptx.zip" on Android and some browsers).
+  var MIME = {
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    json: 'application/json'
+  };
   function saveFile(name, data) {
     return new Promise(function (res) {
-      var blob = data instanceof Blob ? data : new Blob([data]);
+      var ext = String(name).split('.').pop().toLowerCase();
+      var type = MIME[ext] || 'application/octet-stream';
+      var blob = new Blob([data], { type: type });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
